@@ -1,0 +1,11 @@
+* text=auto
+*.md text eol=lf
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.png binary
+*.html text eol=lf
+*.csv text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=lf
+*.glb binary
+*.blend binary

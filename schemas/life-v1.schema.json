@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GENESIS life-1 starting configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "model",
+    "seed",
+    "day_seconds",
+    "dt_ms",
+    "generator",
+    "map_m",
+    "grid_m",
+    "preset",
+    "base_dc",
+    "initial_percent",
+    "drought",
+    "counts"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "model": {
+      "const": "life-1"
+    },
+    "seed": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,18})$"
+    },
+    "day_seconds": {
+      "const": 600
+    },
+    "dt_ms": {
+      "const": 100
+    },
+    "generator": {
+      "const": 1
+    },
+    "map_m": {
+      "const": 512
+    },
+    "grid_m": {
+      "const": 4
+    },
+    "preset": {
+      "type": "integer"
+    },
+    "base_dc": {
+      "type": "integer"
+    },
+    "initial_percent": {
+      "type": "integer"
+    },
+    "drought": {
+      "type": "boolean"
+    },
+    "counts": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 300
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "preset": {
+          "const": 0
+        },
+        "base_dc": {
+          "const": 190
+        },
+        "initial_percent": {
+          "const": 64
+        },
+        "drought": {
+          "const": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "preset": {
+          "const": 1
+        },
+        "base_dc": {
+          "const": 190
+        },
+        "initial_percent": {
+          "const": 20
+        },
+        "drought": {
+          "const": false
+        }
+      }
+    },
+    {
+      "properties": {
+        "preset": {
+          "const": 2
+        },
+        "base_dc": {
+          "const": 190
+        },
+        "initial_percent": {
+          "const": 64
+        },
+        "drought": {
+          "const": true
+        }
+      }
+    },
+    {
+      "properties": {
+        "preset": {
+          "const": 3
+        },
+        "base_dc": {
+          "const": 285
+        },
+        "initial_percent": {
+          "const": 35
+        },
+        "drought": {
+          "const": true
+        }
+      }
+    },
+    {
+      "properties": {
+        "preset": {
+          "const": 4
+        },
+        "base_dc": {
+          "const": 35
+        },
+        "initial_percent": {
+          "const": 50
+        },
+        "drought": {
+          "const": false
+        }
+      }
+    }
+  ],
+  "description": "Runtime validation also enforces an int64 seed and total population of 150 through 300."
+}

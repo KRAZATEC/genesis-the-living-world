@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>GENESIS • Basin field record</title>
+<style>
+*{box-sizing:border-box}body{background:#071a21;color:#edf7f3;font:17px/1.5 system-ui;margin:0}main{max-width:980px;padding:clamp(16px,5vw,60px);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #36545c;padding-bottom:20px;color:#a6e7d0;letter-spacing:3px;font-size:13px}h1{font:normal clamp(32px,6vw,56px)/1.1 Georgia;margin:32px 0 12px}p,small{color:#b1c8ce}button,select,a{font:inherit;background:#14323b;color:#effdfa;border:1px solid #55747b;border-radius:9px;padding:9px 14px;cursor:pointer}button:hover,a:hover{background:#23535e}a{text-decoration:none}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffdd85}section{padding:20px 0}svg{width:100%;display:block;cursor:crosshair;touch-action:pan-y}input{width:100%;accent-color:#88efcc;cursor:pointer}strong,output{font-variant-numeric:tabular-nums}output{font-size:24px;color:#ffdf98}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:25px 0}.facts div{padding:14px;background:#102c35;border-radius:10px}.facts strong{display:block;font-size:26px}.muted{font-size:14px;color:#abc7c9}footer{border-top:1px solid #36545c;margin-top:24px;padding-top:14px}
+</style>
+<main>
+<header><b>GENESIS</b><span>FIELD RECORD / 101</span></header>
+<h1>Who survived the basin?</h1>
+<p>Follow 300 founders and their descendants through 100,000 ticks. Each point is a recorded observation from one run of Balanced Basin.</p>
+<nav><label>Series <select id="series"><option>All animals</option><option>Grazers</option><option>Hunters</option><option>Scavengers</option><option>Plant stock (BU)</option><option>Engine memory (MB)</option></select></label><output id="tick" for="slider"></output></nav>
+<section>
+<div class="row muted"><span id="ceiling"></span><strong id="reading"></strong></div>
+<svg viewBox="0 0 800 236" role="img" aria-label="Selected time series. Use the slider for exact values.">
+<path d="M8 10H792M8 64H792M8 118H792M8 172H792M8 226H792" stroke="#2f5057"/>
+<path id="area" fill="#1d504b" opacity=".68"/><path id="line" fill="none" stroke="#84edc5" stroke-width="3" stroke-linejoin="round"/>
+<path id="rule" stroke="#ffe6a3" stroke-width="2" stroke-dasharray="5 6"/><circle id="point" r="7" fill="#ffe6a3" stroke="#071a21" stroke-width="3"/></svg>
+<div class="row muted"><span>1,000</span><span>Tick • axis starts at zero</span><span>100,000</span></div>
+<input aria-label="Sample tick" id="slider" type="range" min="0" max="99" value="99">
+<div class="row"><button id="first">First sample</button><button id="low">Series minimum</button><button id="last">Final sample</button></div>
+</section>
+<div class="facts" id="facts"></div>
+<div class="row"><strong id="ledger"></strong><a href="seed-101.csv" download>Download CSV ↓</a></div>
+<footer><small>life-1.1.2 • One tick is 0.1 simulated seconds. Counts are sampled every 1,000 ticks. Memory is Godot's static allocation counter, in decimal MB. This artificial model cannot predict natural populations.</small></footer>
+</main>
+<script>
+"use strict";
+const rows=[[1000,292,37,42,104,33,247730304,29024535,3876],[2000,308,39,45,142,50,260346957,29218087,7757],[3000,301,39,45,161,76,254063679,29212223,11564],[4000,297,39,45,166,85,248498555,29208819,16659],[5000,277,36,39,294,242,235244409,29179159,25854],[6000,239,27,32,451,453,227934724,28981559,38386],[7000,275,35,40,575,525,233127193,29347827,47608],[8000,279,36,41,613,557,236266224,29356215,64793],[9000,272,36,40,640,592,230494538,29258775,82815],[10000,263,35,38,700,664,220885768,29186523,108253],[11000,245,30,35,825,815,207495275,29068851,128714],[12000,240,30,35,923,918,203111408,29103287,155701],[13000,255,32,37,1009,985,214616831,29249143,180227],[14000,260,33,38,1057,1026,220179336,29273663,197595],[15000,254,33,37,1112,1088,213480855,29225251,214265],[16000,240,31,35,1192,1186,203223318,29117199,237147],[17000,227,29,33,1282,1293,193659304,29048747,259345],[18000,224,28,33,1364,1379,189601883,29041663,279154],[19000,238,30,34,1437,1435,201275730,29157883,304789],[20000,239,31,34,1507,1503,203093184,29168895,326968],[21000,230,30,34,1564,1570,195727913,29101639,342764],[22000,221,28,33,1639,1657,187459983,29044583,357001],[23000,206,26,33,1710,1745,180179311,28954291,371849],[24000,201,26,29,1778,1822,176557203,28898903,388395],[25000,215,27,31,1859,1886,181239950,29017231,405743],[26000,218,28,32,1929,1951,184479653,29055107,421062],[27000,209,27,31,1976,2009,177253012,28997891,435589],[28000,201,26,29,2026,2070,169417234,28972171,455541],[29000,191,25,28,2071,2127,162204836,28901175,465251],[30000,190,24,28,2154,2212,160763501,28913495,474710],[31000,207,26,30,2244,2281,174986004,29069219,486093],[32000,218,28,32,2316,2338,184604839,29174131,495114],[33000,210,28,31,2361,2392,177752122,29116419,505261],[34000,205,27,31,2398,2435,172220035,29080807,514614],[35000,196,25,29,2467,2517,165174597,29017911,524167],[36000,191,24,28,2552,2609,167156756,29002355,537587],[37000,214,28,31,2646,2673,184525238,29225683,548572],[38000,229,29,33,2730,2739,193887259,29352567,560703],[39000,222,28,32,2774,2792,188658980,29286747,573844],[40000,216,27,32,2840,2865,183139967,29251459,585083],[41000,202,26,30,2898,2940,177613207,29153191,593834],[42000,171,21,26,2945,3027,178785904,28886023,603590],[43000,166,21,24,3016,3105,191817796,28861763,615325],[44000,212,26,31,3128,3159,194689206,29270227,626097],[45000,220,28,32,3202,3222,184438093,29355599,637216],[46000,211,27,31,3250,3281,177329759,29286055,644468],[47000,202,26,30,3285,3327,169977308,29222699,651066],[48000,198,25,29,3342,3390,169176301,29201811,660553],[49000,214,27,30,3460,3489,181572887,29376375,670236],[50000,220,28,32,3546,3566,186983680,29458867,682924],[51000,213,28,32,3577,3604,180778550,29404167,696341],[52000,205,26,30,3614,3653,173939099,29314287,706309],[53000,198,26,30,3664,3710,166894265,29279355,716076],[54000,190,24,28,3756,3814,166365792,29246455,724031],[55000,205,26,30,3853,3892,185465309,29392679,733807],[56000,229,29,33,3942,3951,194068227,29606539,743894],[57000,225,29,33,3989,4002,187648982,29575727,753377],[58000,213,27,31,4027,4056,180303326,29474939,762096],[59000,206,27,30,4085,4122,172551759,29436575,771556],[60000,203,26,29,4171,4213,171359334,29427819,781086],[61000,220,27,32,4280,4301,186865042,29603087,791469],[62000,227,29,33,4351,4362,192563205,29746995,800977],[63000,220,28,32,4386,4406,185080605,29671683,809784],[64000,211,27,31,4424,4455,177871447,29590307,819653],[65000,199,25,29,4501,4548,168480199,29521091,831360],[66000,193,25,28,4582,4636,165301935,29509255,843240],[67000,209,26,30,4669,4704,176235953,29656199,856405],[68000,216,28,31,4730,4755,182972523,29721463,879642],[69000,209,27,32,4759,4791,177105213,29663607,996813],[70000,202,26,30,4816,4858,171404790,29617787,1059693],[71000,187,24,28,4880,4941,163258000,29518255,1112210],[72000,163,20,24,4947,5040,158445114,29310631,1139464],[73000,178,24,26,5025,5097,165789838,29458351,1205013],[74000,200,25,28,5096,5143,168305471,29629723,1246871],[75000,189,24,28,5143,5202,160263717,29542503,1280989],[76000,179,24,26,5201,5272,151292536,29481447,1310343],[77000,171,23,26,5244,5324,143497900,29423243,1344961],[78000,170,22,25,5299,5382,143434449,29416203,1389659],[79000,189,24,25,5391,5453,160674796,29585279,1398020],[80000,205,26,30,5474,5513,172022489,29760663,1419253],[81000,195,26,30,5516,5565,164277141,29695923,1425403],[82000,187,24,28,5543,5604,157941541,29619691,1431629],[83000,179,23,27,5587,5658,150607033,29564247,1437621],[84000,178,23,26,5664,5737,150678414,29585267,1443733],[85000,194,24,28,5766,5820,176032615,29742199,1450869],[86000,221,28,33,5860,5878,187264182,29991643,1461454],[87000,214,28,31,5896,5923,179575212,29930779,1469502],[88000,207,26,30,5929,5966,172595013,29862859,1482676],[89000,194,25,28,5991,6044,163937973,29775391,1490552],[90000,192,24,28,6071,6127,161552470,29780403,1498739],[91000,205,26,30,6178,6217,174385045,29913207,1508135],[92000,212,27,31,6245,6275,179651560,29986819,1515254],[93000,205,26,30,6265,6304,173500158,29920151,1519962],[94000,198,25,29,6312,6360,166576652,29866695,1524605],[95000,188,24,28,6378,6438,159756045,29815135,1529996],[96000,185,22,27,6459,6525,159453588,29803631,1534938],[97000,193,24,28,6542,6597,173185185,29890539,1542907],[98000,215,28,31,6620,6646,182475295,30084155,1549632],[99000,209,27,30,6657,6691,177408823,30031371,1555220],[100000,202,26,30,6700,6742,170913718,29980999,1559954]];
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+const count=r=>r[1]+r[2]+r[3];
+const x=i=>8+784*i/(rows.length-1);
+let values,topValue;
+const y=i=>226-216*values[i]/topValue;
+function update(){
+ const i=Number(el("slider").value),r=rows[i];
+ el("tick").textContent="Tick "+fmt(r[0]);
+ el("slider").setAttribute("aria-valuetext","Tick "+fmt(r[0])+", "+fmt(values[i]));
+ el("reading").textContent=el("series").selectedOptions[0].text+" · "+fmt(values[i]);
+ el("point").setAttribute("cx",x(i));el("point").setAttribute("cy",y(i));
+ el("rule").setAttribute("d","M"+x(i)+" 10V226");
+ el("facts").replaceChildren(...["Grazers","Hunters","Scavengers","Births","Deaths"].map((label,j)=>{
+  const cell=document.createElement("div"),n=document.createElement("strong");
+  n.textContent=fmt(r[j+1]);cell.append(label,n);return cell;
+ }));
+ el("ledger").textContent="300 + "+fmt(r[4])+" − "+fmt(r[5])+" = "+fmt(count(r))+" alive";
+}
+function plot(){
+ const k=el("series").selectedIndex;
+ values=rows.map(r=>k===0?count(r):k===4?r[6]/1000:k===5?r[7]/1e6:r[k]);
+ topValue=Math.max(...values);
+ el("ceiling").textContent="Peak "+fmt(topValue);
+ const d="M"+values.map((_,i)=>x(i)+" "+y(i)).join("L");
+ el("line").setAttribute("d",d);el("area").setAttribute("d",d+"L792 226H8Z");update();
+}
+function jump(i){el("slider").value=i;update()}
+el("first").onclick=()=>jump(0);el("last").onclick=()=>jump(rows.length-1);
+el("low").onclick=()=>jump(values.indexOf(Math.min(...values)));
+el("series").onchange=plot;el("slider").oninput=update;
+const chart=document.querySelector("svg");
+chart.onpointerdown=e=>{const box=chart.getBoundingClientRect();jump(Math.round(((e.clientX-box.left)*800/box.width-8)*99/784))};
+plot();
+</script>
+</html>

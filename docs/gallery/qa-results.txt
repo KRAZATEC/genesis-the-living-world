@@ -1,0 +1,82 @@
+shell-0ecbf581-a240-49ab-a749-72b8d058dcb7\1280x720\godot.log
+SHELL_RESULT checks=123 failures=0 size=(1280, 720)
+shell-0ecbf581-a240-49ab-a749-72b8d058dcb7\1920x1080\godot.log
+SHELL_RESULT checks=123 failures=0 size=(1920, 1080)
+shell-0ecbf581-a240-49ab-a749-72b8d058dcb7\headless\godot.log
+SHELL_RESULT checks=104 failures=0 size=(64, 64)
+clock-f29a6964-2732-4e6b-bb72-c26b45022f33\1280x720\godot.log
+CLOCK_UI_RESULT checks=35 failures=0 size=(1280, 720)
+clock-f29a6964-2732-4e6b-bb72-c26b45022f33\1920x1080\godot.log
+CLOCK_UI_RESULT checks=35 failures=0 size=(1920, 1080)
+clock-f29a6964-2732-4e6b-bb72-c26b45022f33\headless\godot.log
+CLOCK_UI_RESULT checks=28 failures=0 size=(64, 64)
+clock-f29a6964-2732-4e6b-bb72-c26b45022f33\reference\godot.log
+REFERENCE_RESULT {"checks":255,"failures":[],"traces":[{"hash":"264538422e09e4bae2b7d9f67cf68d5f906cbef0b5584b528183a7b2aa9a6d38","initial":"a050c8227f25aad2c0f25396b80d2c419b69f871f9cd213902770d58b1a2c0ef","seed":"101","speed":1,"tick":100},{"hash":"264538422e09e4bae2b7d9f67cf68d5f906cbef0b5584b528183a7b2aa9a6d38","initial":"a050c8227f25aad2c0f25396b80d2c419b69f871f9cd213902770d58b1a2c0ef","seed":"101","speed":1,"tick":100},{"hash":"264538422e09e4bae2b7d9f67cf68d5f906cbef0b5584b528183a7b2aa9a6d38","initial":"a050c8227f25aad2c0f25396b80d2c419b69f871f9cd213902770d58b1a2c0ef","seed":"101","speed":2,"tick":100},{"hash":"264538422e09e4bae2b7d9f67cf68d5f906cbef0b5584b528183a7b2aa9a6d38","initial":"a050c8227f25aad2c0f25396b80d2c419b69f871f9cd213902770d58b1a2c0ef","seed":"101","speed":5,"tick":100},{"hash":"264538422e09e4bae2b7d9f67cf68d5f906cbef0b5584b528183a7b2aa9a6d38","initial":"a050c8227f25aad2c0f25396b80d2c419b69f871f9cd213902770d58b1a2c0ef","seed":"101","speed":10,"tick":100},{"hash":"838ebb9669c248958fd1cdd719639294289a26d3d5abc4996e07b732011022fd","initial":"9939c9ac8220af1171a6a13c3ca0f7b8c8a2d642d8f4963f2b876412805db974","seed":"202","speed":1,"tick":100}]}
+basin-cc4b2443-c0c6-4253-a4d7-23ac83c5f746\1280x720\godot.log
+ALIGNMENT {"height_m":0.00000378417969670863,"proxy_m":0.0000275341796873718,"seam":0.0,"vertices":16641}
+BASIN_UI_RESULT checks=102 failures=0 size=(1280, 720)
+basin-cc4b2443-c0c6-4253-a4d7-23ac83c5f746\1920x1080\godot.log
+ALIGNMENT {"height_m":0.00000378417969670863,"proxy_m":0.0000275341796873718,"seam":0.0,"vertices":16641}
+BASIN_UI_RESULT checks=102 failures=0 size=(1920, 1080)
+basin-cc4b2443-c0c6-4253-a4d7-23ac83c5f746\domain\godot.log
+BASIN_DOMAIN_RESULT checks=124 failures=0 []
+basin-cc4b2443-c0c6-4253-a4d7-23ac83c5f746\headless\godot.log
+ALIGNMENT {"height_m":0.00000378417969670863,"proxy_m":0.0000275341796873718,"seam":0.0,"vertices":16641}
+BASIN_UI_RESULT checks=91 failures=0 size=(64, 64)
+life-4148b834-d89c-463e-a589-7e4fce07c80d\1280x720\godot.log
+BASIN_UI_RESULT checks=130 failures=0 size=(1280, 720)
+life-4148b834-d89c-463e-a589-7e4fce07c80d\1920x1080\godot.log
+BASIN_UI_RESULT checks=130 failures=0 size=(1920, 1080)
+life-4148b834-d89c-463e-a589-7e4fce07c80d\biomes\godot.log
+BIOME_RESULT checks=54 failures=0
+life-4148b834-d89c-463e-a589-7e4fce07c80d\checkpoint\godot.log
+CHECKPOINT tick=257 bytes=209625 write_us=312750 read_us=250623
+CHECKPOINT_RESULT checks=47 failures=0 []
+life-4148b834-d89c-463e-a589-7e4fce07c80d\domain\godot.log
+LIFE_RUN {"hash":"9af5b544accc1ac95babbb3253e0f49d5c40b83ee3bf716512481515a57ad1f5","metrics":{"applied":0,"attacks":92,"births":53,"candidates":576,"connected_cells":5098,"consumed_mbu":11476423,"counts":[252,35,36],"deaths":30,"depth":2,"diversity":0.0218844778297501,"evicted_events":0,"grazed":11476423,"map_hash":"a0b2fdd2fce1f004281e822514cc17ff5b783e4dd29f976af7b35fd39c553548","markers":0,"renewed_mbu":40776094,"run_id":"1","sample":323,"scavenged":318762,"stock_mbu":213165911,"suppressed":0,"tick":400,"version":1},"p95_us":14071,"preset":0,"sampled_candidates_max":570,"seed":"101","ticks":400}
+LIFE_RUN {"hash":"9af5b544accc1ac95babbb3253e0f49d5c40b83ee3bf716512481515a57ad1f5","metrics":{"applied":0,"attacks":92,"births":53,"candidates":576,"connected_cells":5098,"consumed_mbu":11476423,"counts":[252,35,36],"deaths":30,"depth":2,"diversity":0.0218844778297501,"evicted_events":0,"grazed":11476423,"map_hash":"a0b2fdd2fce1f004281e822514cc17ff5b783e4dd29f976af7b35fd39c553548","markers":0,"renewed_mbu":40776094,"run_id":"1","sample":323,"scavenged":318762,"stock_mbu":213165911,"suppressed":0,"tick":400,"version":1},"p95_us":12548,"preset":0,"sampled_candidates_max":570,"seed":"101","ticks":400}
+LIFE_RUN {"hash":"0a3d3cb314dc1969e0844b7cdffccf52fcbedba5354da19f775ab9cfe7386123","metrics":{"applied":0,"attacks":92,"births":16,"candidates":476,"connected_cells":5098,"consumed_mbu":8604296,"counts":[216,35,35],"deaths":30,"depth":1,"diversity":0.021732300861289,"evicted_events":0,"grazed":8604296,"map_hash":"a0b2fdd2fce1f004281e822514cc17ff5b783e4dd29f976af7b35fd39c553548","markers":0,"renewed_mbu":7375775,"run_id":"1","sample":286,"scavenged":318580,"stock_mbu":182637719,"suppressed":0,"tick":400,"version":1},"p95_us":8324,"preset":2,"sampled_candidates_max":445,"seed":"101","ticks":400}
+LIFE_RUN {"hash":"f33ac2a82b6f133a06c14259fa93906375348dc155519845ebae9324d35ea73e","metrics":{"applied":0,"attacks":93,"births":59,"candidates":571,"connected_cells":5676,"consumed_mbu":12172061,"counts":[256,35,37],"deaths":31,"depth":2,"diversity":0.0219894294806849,"evicted_events":0,"grazed":12172061,"map_hash":"9e35f1f256d3076f9403eecb53c1382f0cd5355662f7a7451befe4939903ddde","markers":0,"renewed_mbu":42596237,"run_id":"1","sample":328,"scavenged":372207,"stock_mbu":217213936,"suppressed":0,"tick":400,"version":1},"p95_us":15305,"preset":0,"sampled_candidates_max":554,"seed":"202","ticks":400}
+LIFE_RUN {"hash":"f6cc7805cf579f64b10f569a20337037b5bb8a8281f46234fa07718bb8ee0ac7","metrics":{"applied":0,"attacks":92,"births":19,"candidates":439,"connected_cells":5676,"consumed_mbu":8993543,"counts":[219,35,35],"deaths":30,"depth":2,"diversity":0.0221166660181272,"evicted_events":0,"grazed":8993543,"map_hash":"9e35f1f256d3076f9403eecb53c1382f0cd5355662f7a7451befe4939903ddde","markers":0,"renewed_mbu":7687980,"run_id":"1","sample":289,"scavenged":370904,"stock_mbu":185484197,"suppressed":0,"tick":400,"version":1},"p95_us":7484,"preset":2,"sampled_candidates_max":435,"seed":"202","ticks":400}
+LIFE_RUN {"hash":"061fdae80a9b60641f589cc03bd22ce9e383e086d20f7922a6e944b5e2bae56f","metrics":{"applied":0,"attacks":102,"births":60,"candidates":506,"connected_cells":6022,"consumed_mbu":12866826,"counts":[254,35,37],"deaths":34,"depth":2,"diversity":0.0206714451051978,"evicted_events":0,"grazed":12866826,"map_hash":"4d25ee13a0cbc789562ace28c644075fe970452f87bace1ae03c49f6efc446bd","markers":0,"renewed_mbu":41581655,"run_id":"1","sample":326,"scavenged":299796,"stock_mbu":216341709,"suppressed":0,"tick":400,"version":1},"p95_us":16760,"preset":0,"sampled_candidates_max":490,"seed":"303","ticks":400}
+LIFE_RUN {"hash":"76cf8bcc4bd152641bfd574101d0b7c8f8cb2b6c76f0bf6ae83bdd213f98855f","metrics":{"applied":0,"attacks":102,"births":24,"candidates":387,"connected_cells":6022,"consumed_mbu":9563527,"counts":[220,35,35],"deaths":34,"depth":2,"diversity":0.020466332491082,"evicted_events":0,"grazed":9563527,"map_hash":"4d25ee13a0cbc789562ace28c644075fe970452f87bace1ae03c49f6efc446bd","markers":0,"renewed_mbu":7614499,"run_id":"1","sample":290,"scavenged":263624,"stock_mbu":185677852,"suppressed":0,"tick":400,"version":1},"p95_us":7789,"preset":2,"sampled_candidates_max":370,"seed":"303","ticks":400}
+LIFE_RESULT checks=66 failures=0 []
+life-4148b834-d89c-463e-a589-7e4fce07c80d\headless\godot.log
+BASIN_UI_RESULT checks=101 failures=0 size=(64, 64)
+persistence-19c796dd0fc44093bc87a7231ba4f625\read.log
+RESTART_READ 98b3d709757ae1f0714b50521e053677d141872b955e1bbca1210374935856e7 continued 93775669c03ef881cd20da78b28ace023b5ebe7edbd9400dfa5b259cbb2febcc
+persistence-19c796dd0fc44093bc87a7231ba4f625\write.log
+RESTART_WRITE 98b3d709757ae1f0714b50521e053677d141872b955e1bbca1210374935856e7
+windows-9d68954b-0fe4-421d-9d6c-5773743f213c\smoke-debug.log
+BASIN_UI_RESULT checks=101 failures=0 size=(64, 64)
+windows-9d68954b-0fe4-421d-9d6c-5773743f213c\smoke-release.log
+BASIN_UI_RESULT checks=101 failures=0 size=(64, 64)
+windows-9d68954b-0fe4-421d-9d6c-5773743f213c\profile-4aff6465-b786-4734-93ce-527d82384ecd\godot.log
+INITIAL_POPULATION [230, 35, 35]
+PROFILE_VIEWPORT (1920, 1080) scale 0.75 focus true
+STAGE_MS 1 clock_tick samples 1198 p50 0.523 p95 0.968 max 37.835
+STAGE_MS 1 worker samples 1198 p50 26.269 p95 39.54 max 62.831
+STAGE_MS 1 present samples 7223 p50 6.021 p95 18.125 max 35.481
+STAGE_MS 1 ui_audio_save samples 7223 p50 0.087 p95 0.387 max 2.497
+STAGE_MS 1 viewport_cpu samples 7223 p50 1.4650000333786 p95 3.89599990844727 max 7.83099985122681
+STAGE_MS 1 viewport_gpu samples 7223 p50 10.1809997558594 p95 15.1049995422363 max 57.0460014343262
+BASIN_PROFILE {"duration_s":120.005377,"frames":7223,"p50_ms":15.638,"p95_ms":27.093,"p99_ms":35.227,"peak_active":393,"peak_calls":115,"peak_engine_bytes":0,"peak_near":2,"peak_video_bytes":129783936,"ticks":1200,"trial":1}
+STAGE_MS 2 clock_tick samples 1199 p50 0.456 p95 0.805 max 44.743
+STAGE_MS 2 worker samples 1199 p50 25.36 p95 36.515 max 58.988
+STAGE_MS 2 present samples 7207 p50 6.139 p95 18.959 max 31.368
+STAGE_MS 2 ui_audio_save samples 7207 p50 0.072 p95 0.373 max 1.753
+STAGE_MS 2 viewport_cpu samples 7207 p50 1.31400001049042 p95 3.26999998092651 max 6.54899978637695
+STAGE_MS 2 viewport_gpu samples 7207 p50 10.9890003204346 p95 15.5989999771118 max 32.6020011901855
+BASIN_PROFILE {"duration_s":120.006648,"frames":7207,"p50_ms":15.689,"p95_ms":27.69,"p99_ms":33.579,"peak_active":395,"peak_calls":152,"peak_engine_bytes":0,"peak_near":1,"peak_video_bytes":129783936,"ticks":1201,"trial":2}
+STAGE_MS 3 clock_tick samples 1201 p50 0.416 p95 0.802 max 1.749
+STAGE_MS 3 worker samples 1201 p50 17.096 p95 29.136 max 41.225
+STAGE_MS 3 present samples 8046 p50 4.868 p95 13.304 max 28.557
+STAGE_MS 3 ui_audio_save samples 8046 p50 0.054 p95 0.363 max 70.492
+STAGE_MS 3 viewport_cpu samples 8046 p50 0.96399998664856 p95 2.34999990463257 max 5.2039999961853
+STAGE_MS 3 viewport_gpu samples 8046 p50 10.7159996032715 p95 15.0229997634888 max 21.5590000152588
+BASIN_PROFILE {"duration_s":120.011992,"frames":8046,"p50_ms":14.269,"p95_ms":21.065,"p99_ms":30.361,"peak_active":390,"peak_calls":148,"peak_engine_bytes":0,"peak_near":1,"peak_video_bytes":129826752,"ticks":1201,"trial":3}
+BASIN_UI_RESULT checks=7 failures=0 size=(1920, 1080)
+windows-9d68954b-0fe4-421d-9d6c-5773743f213c\timing-27e267cc-1f93-40c7-bbcf-af2ed2f17fbb\godot.log
+combined us p50 9245 p95 15578 p99 19413 hash 9af5b544accc1ac95babbb3253e0f49d5c40b83ee3bf716512481515a57ad1f5
+windows-9d68954b-0fe4-421d-9d6c-5773743f213c\timing-b8be13b6-f975-487e-b2ec-57ea6eb37508\godot.log
+combined us p50 16514 p95 36644 p99 62078 hash 9af5b544accc1ac95babbb3253e0f49d5c40b83ee3bf716512481515a57ad1f5

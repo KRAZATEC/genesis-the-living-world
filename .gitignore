@@ -1,0 +1,14 @@
+.tools/
+.godot/
+builds/
+artifacts/
+.venv/
+__pycache__/
+*.blend[0-9]*
+.env
+.env.*
+*.pfx
+*.pem
+*.key
+export_credentials.cfg
+*.log

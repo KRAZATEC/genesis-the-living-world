@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="GENESIS Phase 00 Probe"
+run/main_scene="res://blank.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+window/size/viewport_width=640
+window/size/viewport_height=360
+
+[debug]
+file_logging/enable_file_logging=false

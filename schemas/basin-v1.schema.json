@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GENESIS basin-1 protocol",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/config"
+    },
+    {
+      "$ref": "#/$defs/command"
+    },
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/snapshot"
+    },
+    {
+      "$ref": "#/$defs/metrics"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 19,
+      "not": {
+        "pattern": "[^0-9]"
+      },
+      "pattern": "^(?:[1-9][0-9]{0,17}|[1-8][0-9]{18}|9[0-1][0-9]{17}|92[0-1][0-9]{16}|922[0-2][0-9]{15}|9223[0-2][0-9]{14}|92233[0-6][0-9]{13}|922337[0-1][0-9]{12}|92233720[0-2][0-9]{10}|922337203[0-5][0-9]{9}|9223372036[0-7][0-9]{8}|92233720368[0-4][0-9]{7}|922337203685[0-3][0-9]{6}|9223372036854[0-6][0-9]{5}|92233720368547[0-6][0-9]{4}|922337203685477[0-4][0-9]{3}|9223372036854775[0-7][0-9]{2}|922337203685477580[0-6]|9223372036854775807)$"
+    },
+    "unsigned": {
+      "oneOf": [
+        {
+          "const": "0"
+        },
+        {
+          "$ref": "#/$defs/id"
+        }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "model": {
+          "const": "basin-1"
+        },
+        "seed": {
+          "$ref": "#/$defs/unsigned"
+        },
+        "day_seconds": {
+          "const": 600
+        },
+        "dt_ms": {
+          "const": 100
+        },
+        "generator": {
+          "const": 1
+        },
+        "map_m": {
+          "const": 512
+        },
+        "grid_m": {
+          "const": 4
+        },
+        "preset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "base_dc": {
+          "const": 190
+        },
+        "initial_percent": {
+          "enum": [
+            20,
+            64
+          ]
+        },
+        "drought": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "version",
+        "model",
+        "seed",
+        "day_seconds",
+        "dt_ms",
+        "generator",
+        "map_m",
+        "grid_m",
+        "preset",
+        "base_dc",
+        "initial_percent",
+        "drought"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "preset": {
+              "const": 0
+            },
+            "initial_percent": {
+              "const": 64
+            },
+            "drought": {
+              "const": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "preset": {
+              "const": 1
+            },
+            "initial_percent": {
+              "const": 20
+            },
+            "drought": {
+              "const": false
+            }
+          }
+        },
+        {
+          "properties": {
+            "preset": {
+              "const": 2
+            },
+            "initial_percent": {
+              "const": 64
+            },
+            "drought": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    "command": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "const": "creator"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "type": {
+          "const": "set_drought"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false
+        },
+        "target_tick": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "version",
+        "run_id",
+        "source",
+        "sequence",
+        "type",
+        "payload",
+        "target_tick"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "const": "creator"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "type": {
+          "const": "set_drought"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "additionalProperties": false
+        },
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "code": {
+          "const": "APPLIED"
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "version",
+        "run_id",
+        "source",
+        "sequence",
+        "type",
+        "payload",
+        "event_id",
+        "code",
+        "tick"
+      ],
+      "additionalProperties": false
+    },
+    "climate": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1439
+        },
+        "season": {
+          "enum": [
+            "Spring",
+            "Summer",
+            "Autumn",
+            "Winter"
+          ]
+        },
+        "rain_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "wind_dm_s": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180
+        },
+        "temp_dc": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 400
+        },
+        "sun_permille": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "drought": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "day",
+        "minute",
+        "season",
+        "rain_pct",
+        "wind_dm_s",
+        "temp_dc",
+        "sun_permille",
+        "drought"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "model": {
+          "const": "basin-1"
+        },
+        "config": {
+          "$ref": "#/$defs/config"
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "phase_urad": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 81604378586000
+        },
+        "entities": {
+          "const": []
+        },
+        "event_cursor": {
+          "$ref": "#/$defs/unsigned"
+        },
+        "climate": {
+          "$ref": "#/$defs/climate"
+        }
+      },
+      "required": [
+        "version",
+        "run_id",
+        "model",
+        "config",
+        "tick",
+        "phase_urad",
+        "entities",
+        "event_cursor",
+        "climate"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "markers": {
+          "const": 0
+        },
+        "applied": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "evicted_events": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "connected_cells": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16384
+        },
+        "map_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stock_mbu": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1638400000
+        },
+        "renewed_mbu": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1638400000
+        },
+        "consumed_mbu": {
+          "const": 0
+        }
+      },
+      "required": [
+        "version",
+        "run_id",
+        "tick",
+        "markers",
+        "applied",
+        "evicted_events",
+        "connected_cells",
+        "map_hash",
+        "stock_mbu",
+        "renewed_mbu",
+        "consumed_mbu"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
