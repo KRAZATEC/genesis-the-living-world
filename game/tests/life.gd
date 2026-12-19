@@ -70,6 +70,16 @@ func fixtures() -> void:
 	b.energy=90000
 	f.pair(a)
 	check(f.births==1,"cooldown")
+	var senescent := Life.new(env,101)
+	var elder := senescent.add(0,pos)
+	var mate := senescent.add(0,pos)
+	elder.age = 6000
+	mate.age = 200
+	elder.action = "Pair"
+	elder.partner = mate.id
+	senescent.costs(elder)
+	senescent.pair(elder)
+	check(senescent.deaths==1 and senescent.births==0 and mate.energy==60000,"retired initiator cannot reproduce")
 	for i in Life.CAP-3:
 		f.add(0,pos)
 	f.tick=800
@@ -100,6 +110,7 @@ func fixtures() -> void:
 	port.advance_ticks(1)
 	check(port.inspect_agent(301).genes[0]==100,"template isolation")
 	var solo := Port.new()
+	solo.use_native = false
 	var batch := Port.new()
 	solo.create_world(config)
 	batch.create_world(config)
@@ -199,6 +210,21 @@ func profile(seed_text: String,preset: int,duration: int) -> String:
 			valid = valid and parent.to_int()<id
 		for gene in record.genes:
 			valid = valid and gene>=60 and gene<=140
+	var life: Life = p._kernel.life
+	var sums := [0,0,0,0,0]
+	var squares := [0,0,0,0,0]
+	var depth := 0
+	for a: Life.Agent in life.agents.values():
+		depth = maxi(depth,a.depth)
+		for j in 5:
+			sums[j] += a.genes[j]
+			squares[j] += a.genes[j]*a.genes[j]
+	var exact := life.max_depth==depth
+	for j in 5:
+		if life.gene_sum[j]!=sums[j] or life.gene_squares[j]!=squares[j]:
+			print("Trait mismatch ",j," ",life.gene_sum[j]," vs ",sums[j]," ",life.gene_squares[j]," vs ",squares[j])
+			exact = false
+	check(exact,"independent trait recount")
 	check(valid,"bounds and ancestry")
 	var m := p.read_metrics()
 	check(m.sample==300+m.births-m.deaths and m.grazed==m.consumed_mbu,"accounting")

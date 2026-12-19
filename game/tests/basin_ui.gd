@@ -21,6 +21,7 @@ func run(boot: Node) -> void:
 	press("Enter preview")
 	await settle(17)
 	var p = app.session
+	print("NATIVE ",p.use_native)
 	var w = app.world
 	print("BASIN_LOAD ",JSON.stringify({"generation_us":app.generation_us,"load_us":app.load_us,
 		"map_hash":p.read_metrics().map_hash,"quality":w.terrain.quality,"seed":p.read_frame().config.seed,

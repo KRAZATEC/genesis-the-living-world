@@ -1,0 +1,108 @@
+GENESIS life-1.1.3 | Windows QA | selected original output
+Native reference comparison
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MATCH 101 preset 0 ticks 400 p95_us 8348 hash 4cec741dac0675febc9562e851b5b142ad35858cf1fc90622d611708d75e749a
+MATCH 202 preset 3 ticks 200 p95_us 8799 hash 808430a9e74848adf5bae46ea991a9214a46657789a243fc189af52427dda518
+MATCH 303 preset 4 ticks 200 p95_us 11959 hash 7f90e4ef5e94dc1363f79d2c4ebb235c60d49bb48c8b3b6f3d53661c5c320be6
+MATCH 101 preset 1 ticks 200 p95_us 14751 hash 9758c799bec67d1e03df10a654f4c52f1e382176404677de8ae0fc17f810c577
+MATCH 303 preset 2 ticks 200 p95_us 11286 hash 1f320cee72d7a9989bb1efe6a325af6ef40900f780c195f24a6efc50597b9e9b
+NATIVE_PARITY_OK
+Debug and Release CTest, scale and ASan fixtures
+1/3 Test #1: reject_missing_trace .............   Passed    0.12 sec
+2/3 Test #2: compare_godot_trace ..............   Passed    0.18 sec
+3/3 Test #3: retirement_and_density ...........   Passed    0.09 sec
+100% tests passed, 0 tests failed out of 3
+1/3 Test #1: reject_missing_trace .............   Passed    0.13 sec
+2/3 Test #2: compare_godot_trace ..............   Passed    0.11 sec
+3/3 Test #3: retirement_and_density ...........   Passed    0.20 sec
+100% tests passed, 0 tests failed out of 3
+CORE_ONLY n 300 peak 7 p50_us 192.5 p95_us 278.5
+CORE_ONLY n 1000 peak 18 p50_us 954.9 p95_us 1196.5
+CORE_ONLY n 2000 peak 30 p50_us 2892.8 p95_us 3476.2
+CORE_ONLY n 10000 peak 64 p50_us 10267 p95_us 24019.5
+2 animals, retired 0, peak 0
+2 animals, retired 1, peak 0
+300 animals, retired 0, peak 32
+300 animals, retired 1, peak 32
+1000 animals, retired 0, peak 32
+1000 animals, retired 1, peak 32
+Source-only fallback
+NATIVE false
+BASIN_UI_RESULT checks=134 failures=0 size=(64, 64)
+Editor regression suite
+SHELL_RESULT checks=123 failures=0 size=(1280, 720)
+SHELL_RESULT checks=123 failures=0 size=(1920, 1080)
+SHELL_RESULT checks=104 failures=0 size=(64, 64)
+CLOCK_UI_RESULT checks=35 failures=0 size=(1280, 720)
+CLOCK_UI_RESULT checks=35 failures=0 size=(1920, 1080)
+CLOCK_UI_RESULT checks=28 failures=0 size=(64, 64)
+BASIN_UI_RESULT checks=102 failures=0 size=(1280, 720)
+BASIN_UI_RESULT checks=102 failures=0 size=(1920, 1080)
+BASIN_DOMAIN_RESULT checks=124 failures=0 []
+BASIN_UI_RESULT checks=91 failures=0 size=(64, 64)
+BASIN_UI_RESULT checks=163 failures=0 size=(1280, 720)
+BASIN_UI_RESULT checks=163 failures=0 size=(1920, 1080)
+BIOME_RESULT checks=54 failures=0
+CHECKPOINT_RESULT checks=47 failures=0 []
+LIFE_RESULT checks=67 failures=0 []
+BASIN_UI_RESULT checks=134 failures=0 size=(64, 64)
+Restart
+RESTART_WRITE 98b3d709757ae1f0714b50521e053677d141872b955e1bbca1210374935856e7
+RESTART_READ 98b3d709757ae1f0714b50521e053677d141872b955e1bbca1210374935856e7 continued 93775669c03ef881cd20da78b28ace023b5ebe7edbd9400dfa5b259cbb2febcc
+Native soak
+SOAK 100000 population [168, 21, 25] births 6570 deaths 6656 stock 142442428 memory 29822698 ms 319273
+SOAK_DONE 0faab3547debbefbce62ee1ba0b969d72570e0cca319a185472397e2c178a16b
+Reference soak
+SOAK 100000 population [168, 21, 25] births 6570 deaths 6656 stock 142442428 memory 29753882 ms 782352
+SOAK_DONE 0faab3547debbefbce62ee1ba0b969d72570e0cca319a185472397e2c178a16b
+QA package SHA-256
+D34D36F3BE1A6C49C56525AE86469B92E4F417DDF0B43CF00DD80C385C4B0562 release.exe
+521F001384CEAD4492C46ECDF41C4BAB839D1BF8AC3900C691061B442B43C5D1 release.pck
+3D82F0E60FAB4AD805AE9995B1B093D1ECD4F58BAACD62B888C8542341BD6CA8 genesis-113-release.dll
+NATIVE true
+BASIN_UI_RESULT checks=134 failures=0 size=(64, 64)
+51498B72B3A237F882EBD7D1787F06A4BC1EAF0572DAAB93837ADCFD3CFDC107 debug.exe
+521F001384CEAD4492C46ECDF41C4BAB839D1BF8AC3900C691061B442B43C5D1 debug.pck
+B46B5E4A1EE4E29D26ED7C8819C156EC8B56748A3A10AE6806D4E58F9686A37F genesis-113-debug.dll
+NATIVE true
+BASIN_UI_RESULT checks=134 failures=0 size=(64, 64)
+QA release timing
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NATIVE true
+combined us p50 4585 p95 7282 p99 8874 hash 9af5b544accc1ac95babbb3253e0f49d5c40b83ee3bf716512481515a57ad1f5
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NATIVE true
+combined us p50 6621 p95 10678 p99 13328 hash 9af5b544accc1ac95babbb3253e0f49d5c40b83ee3bf716512481515a57ad1f5
+QA release frame profile
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.323 - Forward+ - Using Device #0: Intel - Intel(R) UHD Graphics
+
+NATIVE true
+BASIN_LOAD {"generation_us":210494,"load_us":3154880,"map_hash":"a0b2fdd2fce1f004281e822514cc17ff5b783e4dd29f976af7b35fd39c553548","pid":27796,"quality":1,"seed":"101"}
+INITIAL_POPULATION [230, 35, 35]
+PROFILE_VIEWPORT (1920, 1080) scale 0.75 focus true
+STAGE_MS 1 clock_tick samples 1199 p50 0.501 p95 0.904 max 18.943
+STAGE_MS 1 worker samples 1199 p50 23.643 p95 36.982 max 55.203
+STAGE_MS 1 present samples 6575 p50 5.428 p95 17.458 max 43.63
+STAGE_MS 1 ui_audio_save samples 6575 p50 0.07 p95 0.412 max 3.726
+STAGE_MS 1 viewport_cpu samples 6575 p50 1.18400001525879 p95 3.16499996185303 max 5.46199989318848
+STAGE_MS 1 viewport_gpu samples 6575 p50 10.3269996643066 p95 22.2660007476807 max 35.1990013122559
+BASIN_PROFILE {"duration_s":120.002929,"frames":6575,"p50_ms":15.821,"p95_ms":29.481,"p99_ms":47.436,"peak_active":393,"peak_calls":107,"peak_engine_bytes":0,"peak_near":2,"peak_video_bytes":132449280,"ticks":1200,"trial":1}
+STAGE_MS 2 clock_tick samples 1195 p50 0.438 p95 0.857 max 30.494
+STAGE_MS 2 worker samples 1195 p50 19.645 p95 37.656 max 61.641
+STAGE_MS 2 present samples 7722 p50 4.723 p95 16.597 max 54.131
+STAGE_MS 2 ui_audio_save samples 7722 p50 0.055 p95 0.333 max 1.952
+STAGE_MS 2 viewport_cpu samples 7722 p50 0.94300001859665 p95 2.67799997329712 max 6.42600011825562
+STAGE_MS 2 viewport_gpu samples 7722 p50 10.003999710083 p95 15.8229999542236 max 52.9809989929199
+BASIN_PROFILE {"duration_s":120.010817,"frames":7722,"p50_ms":13.678,"p95_ms":27.285,"p99_ms":48.254,"peak_active":395,"peak_calls":117,"peak_engine_bytes":0,"peak_near":1,"peak_video_bytes":132449280,"ticks":1200,"trial":2}
+STAGE_MS 3 clock_tick samples 1201 p50 0.391 p95 0.882 max 1.867
+STAGE_MS 3 worker samples 1201 p50 13.434 p95 20.379 max 30.9
+STAGE_MS 3 present samples 8637 p50 3.902 p95 11.533 max 33.744
+STAGE_MS 3 ui_audio_save samples 8637 p50 0.048 p95 0.343 max 41.122
+STAGE_MS 3 viewport_cpu samples 8637 p50 0.82599997520447 p95 2.16599988937378 max 5.42000007629395
+STAGE_MS 3 viewport_gpu samples 8637 p50 8.85499954223633 p95 16.056999206543 max 44.8050003051758
+BASIN_PROFILE {"duration_s":120.008429,"frames":8637,"p50_ms":12.422,"p95_ms":24.272,"p99_ms":30.09,"peak_active":390,"peak_calls":113,"peak_engine_bytes":0,"peak_near":1,"peak_video_bytes":132492096,"ticks":1201,"trial":3}
+BASIN_UI_RESULT checks=7 failures=0 size=(1920, 1080)

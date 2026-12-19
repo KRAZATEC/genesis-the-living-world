@@ -92,8 +92,7 @@ static func lineage(l: Life,entries: Variant) -> bool:
 static func load_animals(l: Life,s: Dictionary) -> bool:
 	if not bounded(s.living,Life.CAP) or not bounded(s.bodies,Life.MAX_HISTORY) or not lineage(l,s.lineage):
 		return false
-	l.agents.clear()
-	l.counts = [0,0,0]
+	l.clear_population()
 	var last := 0
 	for v in s.living:
 		if not length_is(v,16) or not C.whole(v[0],last+1,l.next-1) or not numeric(v[1],0,512) or not numeric(v[2],0,512):
@@ -132,8 +131,7 @@ static func load_animals(l: Life,s: Dictionary) -> bool:
 			if not named(key,ACTIONS) or not numeric(v[15][key],0,1):
 				return false
 			a.scores[key] = v[15][key]
-		l.agents[last] = a
-		l.counts[a.kind] += 1
+		l.register_agent(a)
 	for b in s.bodies:
 		if not length_is(b,4) or not C.whole(b[0],1,l.next-1) or not C.whole(b[1],1,106000) or not numeric(b[2],0,512) or not numeric(b[3],0,512):
 			return false

@@ -1,4 +1,6 @@
 .tools/
+game/bin/
+native/.sconsign.dblite
 .godot/
 builds/
 artifacts/

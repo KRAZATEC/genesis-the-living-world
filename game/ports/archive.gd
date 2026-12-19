@@ -5,7 +5,7 @@ const C := Port.Contract
 const LIMIT := 6000
 const BYTES := 33554432
 const Checkpoint := preload("res://ports/checkpoint.gd")
-var path := "user://basin-1.1.2.json"
+var path := "user://basin-1.1.3.json"
 
 func slot(suffix: String) -> RefCounted:
 	var result = get_script().new()
@@ -13,7 +13,7 @@ func slot(suffix: String) -> RefCounted:
 	return result
 
 func build() -> String:
-	return "life-1.1.2/"+Engine.get_version_info().hash+"/"+OS.get_name()+"/"+Engine.get_architecture_name()
+	return "life-1.1.3/"+Engine.get_version_info().hash+"/"+OS.get_name()+"/"+Engine.get_architecture_name()
 
 func write(p: Port) -> String:
 	var record := capture(p)
@@ -23,6 +23,8 @@ func write(p: Port) -> String:
 
 func capture(p: Port) -> Dictionary:
 	p.synchronize()
+	if p._kernel.fault!="":
+		return {"error":"Cannot save a failed tick."}
 	var f := p.read_frame()
 	if not p._kernel._queue.is_empty():
 		return {"error":"Step forward to apply queued commands before saving."}

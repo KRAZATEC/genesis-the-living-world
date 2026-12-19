@@ -1,81 +1,99 @@
 {
-    "version": 1,
-    "creator": "GENESIS project, generated in this workspace with Codex",
-    "rights": "Original project source. Distribution license pending owner decision.",
-    "target": "Windows x64 development preview",
-    "review": "Development preview. Original procedural assets and instanced distance tiers. No imported rigs or third-party recordings. Release art review pending.",
-    "assets": [
-        {
-            "id": "opening.landscape",
-            "type": "CanvasItem illustration",
-            "filename": "game/ui/landscape.gd",
-            "units": "canvas pixels",
-            "sha256": "456DA097708966A3B7729D6B9FB2AEEB130794BAB0F31A7A6C5F88D7B8ED3E91"
-        },
-        {
-            "id": "ui.theme",
-            "type": "procedural styles",
-            "filename": "game/ui/kit.gd",
-            "units": "canvas pixels",
-            "sha256": "DA45544E3E517EE3503DF39CAD7CA280DD096F891D6BCD83372C087FB75CD130"
-        },
-        {
-            "id": "preview.basin",
-            "type": "environment and camera target",
-            "filename": "game/world/basin.gd",
-            "units": "metres",
-            "sha256": "65AE5FF4374517BBA226E72E9F6B37A09DEF8B485F14DD7354781580B9767C44"
-        },
-        {
-            "id": "basin.geometry",
-            "type": "64 runtime patches and instanced fronds",
-            "filename": "game/world/terrain.gd",
-            "units": "metres",
-            "terrain_triangles": 32768,
-            "frond_triangles": {"low_medium":12,"high":60,"cold_forest":28},
-            "sha256": "D9A642092266DE6305E2B12FE9E4D97EB1C7D5840C5FB9F6FFB85635A9BC2401"
-        },
-        {
-            "id": "basin.soil",
-            "type": "ground shader and overlays",
-            "filename": "game/world/soil.gdshader",
-            "units": "metres",
-            "sha256": "309CCC529CD6E7D8BE69D35C177C8FDDDBDBC0E23493C5AE7FDA11E0208E769E"
-        },
-        {
-            "id": "basin.lake",
-            "type": "water shader",
-            "filename": "game/world/lake.gdshader",
-            "units": "metres",
-            "sha256": "B1008AC5FDFCBCD15AD67B5B5214D5DAD30E7816ABE575261CF0466E7DB5B6E1"
-        },
-        {
-            "id": "basin.foliage",
-            "type": "vegetation shader",
-            "filename": "game/world/foliage.gdshader",
-            "units": "metres",
-            "sha256": "0141B5C770D655522916E3B6D39842984999C1F15588060BD722943EA8CA0DC7"
-        },
-        {
-            "id": "life.creatures",
-            "type": "Procedural articulated MultiMesh animals with species markings and distance-based gait",
-            "filename": "game/world/fauna.gd",
-            "units": "metres",
-            "sha256": "DC01C5CB38CB0B9C98113BCC37CFF5C02DC08E093F8C2067B6DA4F6713224662"
-        },
-        {
-            "id": "audio.breeze",
-            "type": "Filtered noise and harmonic loop, original procedural calls and footsteps",
-            "filename": "game/world/soundscape.gd",
-            "units": "16 kHz mono PCM",
-            "sha256": "A1375201C7E2B57CDE7F1978701E88DA9AC3BBDFF00ECB6CB6FD5F60C39DFB60"
-        },
-        {
-            "id": "intro.live",
-            "type": "Runtime camera and simulated subjects",
-            "filename": "game/world/opening.gd",
-            "units": "seconds",
-            "sha256": "180AB401C936571F22C53C4874FCCA432E8D26FD02B4C516EB4F19C674008677"
-        }
-    ]
+  "version": 1,
+  "creator": "GENESIS project, generated in this workspace with Codex",
+  "rights": "Original project source. Distribution license pending owner decision.",
+  "target": "Windows x64 development preview",
+  "review": "Runtime preview with original near rigs catalogued in creatures.json. Release review pending.",
+  "assets": [
+    {
+      "id": "opening.landscape",
+      "type": "CanvasItem illustration",
+      "filename": "game/ui/landscape.gd",
+      "units": "canvas pixels",
+      "sha256": "456DA097708966A3B7729D6B9FB2AEEB130794BAB0F31A7A6C5F88D7B8ED3E91"
+    },
+    {
+      "id": "ui.theme",
+      "type": "procedural styles",
+      "filename": "game/ui/kit.gd",
+      "units": "canvas pixels",
+      "sha256": "DA45544E3E517EE3503DF39CAD7CA280DD096F891D6BCD83372C087FB75CD130"
+    },
+    {
+      "id": "preview.basin",
+      "type": "environment and camera target",
+      "filename": "game/world/basin.gd",
+      "units": "metres",
+      "sha256": "65AE5FF4374517BBA226E72E9F6B37A09DEF8B485F14DD7354781580B9767C44"
+    },
+    {
+      "id": "basin.geometry",
+      "type": "64 runtime patches and instanced fronds",
+      "filename": "game/world/terrain.gd",
+      "units": "metres",
+      "terrain_triangles": 32768,
+      "frond_triangles": {
+        "low_medium": 12,
+        "high": 60,
+        "cold_forest": 28
+      },
+      "sha256": "D9A642092266DE6305E2B12FE9E4D97EB1C7D5840C5FB9F6FFB85635A9BC2401"
+    },
+    {
+      "id": "basin.soil",
+      "type": "ground shader and overlays",
+      "filename": "game/world/soil.gdshader",
+      "units": "metres",
+      "sha256": "309CCC529CD6E7D8BE69D35C177C8FDDDBDBC0E23493C5AE7FDA11E0208E769E"
+    },
+    {
+      "id": "basin.lake",
+      "type": "water shader",
+      "filename": "game/world/lake.gdshader",
+      "units": "metres",
+      "sha256": "B1008AC5FDFCBCD15AD67B5B5214D5DAD30E7816ABE575261CF0466E7DB5B6E1"
+    },
+    {
+      "id": "basin.foliage",
+      "type": "vegetation shader",
+      "filename": "game/world/foliage.gdshader",
+      "units": "metres",
+      "sha256": "0141B5C770D655522916E3B6D39842984999C1F15588060BD722943EA8CA0DC7"
+    },
+    {
+      "id": "life.creatures",
+      "type": "Procedural articulated MultiMesh animals with species markings and distance-based gait",
+      "filename": "game/world/fauna.gd",
+      "units": "metres",
+      "sha256": "F72D9A7F0A9BB592F76A1E16C209DD0BF90E6336E48C6ED72FBFF45B2356F1CE"
+    },
+    {
+      "id": "audio.breeze",
+      "type": "Filtered noise and harmonic loop, original procedural calls and footsteps",
+      "filename": "game/world/soundscape.gd",
+      "units": "16 kHz mono PCM",
+      "sha256": "A1375201C7E2B57CDE7F1978701E88DA9AC3BBDFF00ECB6CB6FD5F60C39DFB60"
+    },
+    {
+      "id": "intro.live",
+      "type": "Runtime camera and simulated subjects",
+      "filename": "game/world/opening.gd",
+      "units": "seconds",
+      "sha256": "180AB401C936571F22C53C4874FCCA432E8D26FD02B4C516EB4F19C674008677"
+    },
+    {
+      "id": "life.rigs",
+      "type": "Near animation pool",
+      "filename": "game/world/rig_pool.gd",
+      "units": "metres",
+      "sha256": "57474F75EBD2B6AEF079E225373C2CE326908D43695D0398F2AC7642FDBEBB56"
+    },
+    {
+      "id": "life.palette",
+      "type": "Vertex color material",
+      "filename": "game/world/hide.gdshader",
+      "units": "linear color",
+      "sha256": "71FE9F0EAB422C0AC32E55FF2E067EC3D14AEA1502103E49AD481C4841E30DFD"
+    }
+  ]
 }

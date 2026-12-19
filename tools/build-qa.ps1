@@ -16,11 +16,18 @@ foreach ($kind in 'import','release','debug') {
         throw "$kind failed"
     }
     if ($kind -ne 'import') {
-        Get-FileHash "$out/$kind.exe","$out/$kind.pck" | Select-Object Hash,Path | ConvertTo-Json | Set-Content "$out/$kind.sha256.json"
+        $files = @("$out/$kind.exe","$out/$kind.pck")
+        $native = Test-Path "$root/game/bin/genesis.gdextension"
+        if ($native) {
+            $files += "$out/genesis-113-$kind.dll"
+            Copy-Item "$root/native/GODOT_CPP_LICENSE.md" $out
+        }
+        Get-FileHash $files | Select-Object Hash,Path | ConvertTo-Json | Set-Content "$out/$kind.sha256.json"
         $env:GENESIS_QA_DIR = $out
         $p = Start-Process -FilePath "$out/$kind.exe" -WindowStyle Hidden -WorkingDirectory $out -PassThru -ArgumentList '--headless','--log-file',"$out/smoke-$kind.log",'--quit-after','600','--','--verify','--life-ui'
         if (!$p.WaitForExit(180000)) { throw "Smoke timed out, pid $($p.Id)" }
         $log = Get-Content -Raw "$out/smoke-$kind.log"
+        if ($native -and $log -notmatch 'NATIVE true') { throw "Extension missing in $kind" }
         if ($p.ExitCode -or $log -match 'ERROR:|WARNING:' -or $log -notmatch 'BASIN_UI_RESULT checks=[1-9][0-9]* failures=0') { throw "Inspect smoke-$kind.log" }
         Write-Output "PASS $kind"
     }

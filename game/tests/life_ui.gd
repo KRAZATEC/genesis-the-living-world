@@ -29,6 +29,11 @@ func verify(w: Node3D,p: RefCounted) -> void:
 				app.field_panel.watch(a.id.to_int())
 				await settle(15)
 				check(w.fauna.selection.global_transform.is_finite() and w.fauna.selection.visible,"finite terrain ring")
+				var rig: Dictionary = w.fauna.rigs.active[a.id.to_int()]
+				var skeleton: Skeleton3D = rig.model.find_children("*","Skeleton3D",true,false)[0]
+				check(skeleton.get_bone_count()==8 and rig.kind==kind,"named creature rig")
+				for clip in w.fauna.rigs.CLIPS:
+					check(rig.player.has_animation(clip) and rig.player.get_animation(clip).get_track_count()>0,"clip "+clip)
 				await capture("species"+str(kind))
 				break
 	check(initial==p.state_hash(),"visual isolation")

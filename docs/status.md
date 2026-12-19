@@ -1,6 +1,16 @@
-# Current status • Windows preview • life-1.1.2
+# Current status • Windows x64 engineering preview • life-1.1.3
 
-**PARTIAL • 18 December 2026.** [Engineering report](preview-report.md) · [Test results](gallery/qa-results.txt) · [Soak samples](gallery/seed-101.csv) · [ADR 0009](decisions/0009-preview-recovery.md)
+**PARTIAL • 19 December 2026 • baseline 9e616fd** · [Full engineering report](native-report.md) · [Final measurements](gallery/optimized-results.txt) · [ADR 0010](decisions/0010-native.md)
+
+- PASS for native debug and release loading, source-only fallback, 1,200 comparison ticks over five presets and independent checkpoint restoration. The reference and both native 100,000-tick runs produced the same digest with all groups surviving. Retired parents can no longer reproduce. Older saves stay separate.
+- PASS for 1,757 editor checks, six CTest cases across configurations, MSVC ASan retirement fixtures, persistence, analysis, external cancellation and both packaged smoke tests. The release package passed 163 rendered UI checks. The three original skinned subjects have eight joints and ten clips apiece.
+- PASS for 1080p medium frame timing on the tested machine. The three p95 results were 20.057, 17.825 and 18.415 ms, each below 25 ms. Every two-minute pass advanced 1,200 ticks.
+- FAIL for the 8 ms single-tick p95 target. Final runs measured 12.199 and 11.974 ms. The next engineering gate is bridge and snapshot profiling plus close-range crowd stress on reference hardware.
+- NOT RUN for clean-device certification, two-hour interactive use, full controller and accessibility review, distribution sign-off and non-Windows validation. Final art and sound approval remain open. No signed RC or post-v1 platform release.
+
+## Prior Windows preview • life-1.1.2
+
+**PARTIAL • 18 December 2026.** [Engineering report](preview-report.md) · [Test results](gallery/qa-results.txt) · [Historical results](preview-report.md) · [ADR 0009](decisions/0009-preview-recovery.md)
 
 - PASS for 1,650 editor assertions across shell, reference, clock, terrain, life and checkpoint suites. Debug and release Windows QA builds passed 101 headless checks each. The paired analysis and restart suites passed. See the report for revision boundaries.
 - PASS for 100,000 balanced ticks on seed 101. The digest matched the earlier run. Engine static allocation grew 3.30% compared with 36.5% previously. The archive still grows with lifetime births.

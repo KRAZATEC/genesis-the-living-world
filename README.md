@@ -5,8 +5,8 @@
 <h1 align="center">GENESIS · The Living World</h1>
 
 <p align="center"><b>Follow one animal. Trace its family. Change the climate and replay the outcome.</b></p>
-<p align="center">Windows x64 preview &nbsp;·&nbsp; Godot 4.7.2 &nbsp;·&nbsp; Offline &nbsp;·&nbsp; life-1.1.2</p>
-<p align="center"><a href="#start-a-world">Play</a> &nbsp; / &nbsp; <a href="#field-guide">Field guide</a> &nbsp; / &nbsp; <a href="#the-basin-record">Explore data</a> &nbsp; / &nbsp; <a href="#inside-the-engine">Engine</a> &nbsp; / &nbsp; <a href="docs/preview-report.md">Engineering report</a></p>
+<p align="center">Windows x64 preview &nbsp;·&nbsp; Godot 4.7.2 &nbsp;·&nbsp; Offline &nbsp;·&nbsp; life-1.1.3</p>
+<p align="center"><a href="#start-a-world">Play</a> &nbsp; / &nbsp; <a href="#field-guide">Field guide</a> &nbsp; / &nbsp; <a href="#the-basin-record">Explore data</a> &nbsp; / &nbsp; <a href="#inside-the-engine">Engine</a> &nbsp; / &nbsp; <a href="docs/native-report.md">Engineering report</a></p>
 
 GENESIS is a 3D artificial-life sandbox. A grazer's last meal changes the plant stock in its cell. A hunter can turn that grazer into food for a scavenger. Parents spend energy to reproduce, and offspring inherit traits that you can inspect. A seeded clock lets you revisit those decisions and try a different intervention.
 
@@ -37,7 +37,7 @@ GENESIS is a 3D artificial-life sandbox. A grazer's last meal changes the plant 
 
 Select a portrait to inspect its full in-game capture. Open a field exercise below to try it yourself.
 
-| [![Pale grazer with tall horns](docs/gallery/species0.png)](docs/gallery/species0.png) | [![Red hunter with dark markings](docs/gallery/species1.png)](docs/gallery/species1.png) | [![Blue scavenger with a ridged shell](docs/gallery/species2.png)](docs/gallery/species2.png) |
+| [![Gold grazer with turquoise horns](docs/gallery/species0.png)](docs/gallery/species0.png) | [![Red hunter with dark markings](docs/gallery/species1.png)](docs/gallery/species1.png) | [![Blue scavenger with a ridged shell](docs/gallery/species2.png)](docs/gallery/species2.png) |
 |:---:|:---:|:---:|
 | **Grazer** · Feed or flee | **Hunter** · Pursue prey | **Scavenger** · Find remains |
 
@@ -91,7 +91,7 @@ Reuse a seed across presets. Compare moisture, vegetation and distribution. Both
 
 ## The basin record
 
-**100,000 ticks · 6,700 births · 6,742 deaths · 258 survivors**
+**100,000 ticks · 6,570 births · 6,656 deaths · 214 survivors**
 
 The seed-101 run began with 300 animals. No intervention or rescue occurred. All three groups survived this run. [Browse the 100 recorded samples](docs/gallery/seed-101.csv) or open the [interactive explorer](docs/gallery/explorer.html) locally after cloning.
 
@@ -104,7 +104,7 @@ Choose a species, move the slider, or jump to the lowest observed population. Th
 <details>
 <summary><b>Check your prediction</b> · Which group reached the smallest sampled population?</summary>
 
-Hunters reached **20** at tick **72,000**. The same sample contained 163 grazers and 24 scavengers. The final sample contained 202 grazers, 26 hunters and 30 scavengers. These are thousand-tick observations. The simulation also checked survival at 100-tick intervals.
+Hunters reached **17** at ticks **91,000** and **97,000**. The first of these samples contained 165 grazers and 24 scavengers. The final sample contained 168 grazers, 21 hunters and 25 scavengers. These are thousand-tick observations. The simulation also checked survival at 100-tick intervals.
 
 </details>
 
@@ -140,7 +140,7 @@ See [storage and recovery instructions](docs/decisions/0009-preview-recovery.md)
 
 ## Run the preview
 
-The current build uses [life-1.1.2](docs/decisions/0008-density-and-timing.md). Older development saves are preserved separately and cannot be loaded into this model. The medium tier renders the world at 75% linear resolution and the interface at full resolution. High uses native resolution. Use F2 to cycle biomass, moisture, animal density and the natural view. Density saturates at four animals per cell.
+The current build uses [life-1.1.3](docs/decisions/0010-native.md). Older development saves are preserved separately and cannot be loaded into this model. The medium tier renders the world at 75% linear resolution and the interface at full resolution. High uses native resolution. Use F2 to cycle biomass, moisture, animal density and the natural view. Density saturates at four animals per cell.
 
 On this computer, double-click **Launch GENESIS.cmd**. For a new checkout follow the provisioning steps below first. From PowerShell 7 at the repository root you can also run the project directly.
 
@@ -228,9 +228,27 @@ pwsh -NoProfile -File ./tools/bootstrap/smoke.ps1 -Graphics
 
 Doctor exits 1 on a missing or mismatched required tool. Smoke copies the blank fixture into a fresh ignored artifacts/probe-* directory and reports its path. It imports, boots the headless editor, tests GDScript, exports and launches both unsigned Windows builds. Graphics also captures blank Forward+ and Compatibility frames. Inspect logs and PNGs there. Allow about 220 MB per run. Each run is independent.
 
+## Native ecology on Windows x64
+
+A fresh checkout uses GDScript. To enable the C++20 path, close Godot and use PowerShell 7 with the pinned engine, Git, Python and Visual Studio 2022 C++ tools installed. The first build fetches the pinned bindings and installs SCons in an isolated environment.
+
+```powershell
+pwsh -NoProfile -File ./tools/build-extension.ps1 -Provision
+pwsh -NoProfile -File ./tools/test-native.ps1
+```
+
+Omit `-Provision` on subsequent builds. Wait for `NATIVE_PARITY_OK` before launching. Move the generated `game/bin` outside the project while Godot is closed and reimport to return to GDScript. Keep the model version fixed. [Read the integration decision](docs/decisions/0010-native.md).
+
+<details>
+<summary>Explore the creature workshop</summary>
+
+Follow **Dawncrest**, **Emberstride** and **Tideback** in the [field guide](#field-guide). Inspect the [original Blender authoring script](tools/author_creatures.py), [geometry and animation inventory](content/creatures.json), [runtime pool](game/world/rig_pool.gd) and [material](game/world/hide.gdshader). All three GLBs are included. Blender is only needed for authoring.
+
+</details>
+
 ## Optional native loader check
 
-With VS 2022 Build Tools and its x64 C++ workload installed, run `pwsh -NoProfile -File ./tools/bootstrap/abi.ps1`. The process loads Developer PowerShell, generates the pinned editor's C header, builds a minimal C++20 DLL and checks scene initialization during a blank run. It uses neither SCons nor godot-cpp. Those need a separate build and parity gate if the native kernel is approved.
+With VS 2022 Build Tools and its x64 C++ workload installed, run `pwsh -NoProfile -File ./tools/bootstrap/abi.ps1`. The process loads Developer PowerShell, generates the pinned editor's C header, builds a minimal C++20 DLL and checks scene initialization during a blank run. It uses neither SCons nor godot-cpp. The extension build above runs the full bridge comparison separately.
 
 ## Provision a fresh checkout
 

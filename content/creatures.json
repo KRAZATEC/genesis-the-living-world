@@ -1,0 +1,49 @@
+{
+  "creator": "GENESIS project • original geometry, rigs, procedural animation and palette",
+  "license": "Project-owned source, distribution terms pending",
+  "source": "tools/author_creatures.py",
+  "units": "metres, root on ground, +X forward",
+  "platform": "Godot 4.7.2 Windows x64",
+  "review": "Pending runtime art review",
+  "lod": "Skinned near, instanced mid and distant",
+  "textures": "Vertex colors only",
+  "names": [
+    "Dawncrest",
+    "Emberstride",
+    "Tideback"
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "trot",
+    "run",
+    "eat",
+    "rest",
+    "alert",
+    "turn",
+    "hit",
+    "death"
+  ],
+  "assets": [
+    {
+      "filename": "game/creatures/Dawncrest.glb",
+      "triangles": 4336,
+      "sha256": "64fc970d45872006792d5cf8481545f43d8495b9142819506f4f17e5d3fa0fc6",
+      "bones": 8
+    },
+    {
+      "filename": "game/creatures/Emberstride.glb",
+      "triangles": 3304,
+      "sha256": "ff6fbf7e5ca188ce265ba7012a4f15f6fc9b8c615fd73e66ac7992e2769e6181",
+      "bones": 8
+    },
+    {
+      "filename": "game/creatures/Tideback.glb",
+      "triangles": 3552,
+      "sha256": "8737dcd67fe736d73c9f54f3dc1a75771f81be6e565b89ee98dc9fb91d21557c",
+      "bones": 8
+    }
+  ],
+  "source_sha256": "6bb2aa867f28e6202a8078e9752349128d9600c71fd58755cfff0a8b1328a70b",
+  "blender": "5.3.1"
+}

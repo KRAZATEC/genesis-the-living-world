@@ -7,6 +7,7 @@ func run() -> void:
 		get_tree().quit(2)
 		return
 	var p := Port.new()
+	print("NATIVE ",p.use_native)
 	var cfg := Port.Contract.basin_config(args[3],0)
 	cfg.model = "life-1"
 	cfg.counts = [230,35,35]

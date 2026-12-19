@@ -20,6 +20,7 @@ var _task := -1
 var _frames := []
 var _published_metrics := {}
 var worker_us := 0
+var use_native := ClassDB.class_exists("GenesisKernel")
 
 # While the kernel has a writer, only previously frozen views may be rendered.
 func _worker_tick() -> void:
@@ -49,6 +50,12 @@ func reset(config: Variant) -> Dictionary:
 	var next := Kernel.new(config,str(_generation+1))
 	if next.creation_error!="OK":
 		return {"code":next.creation_error}
+	if use_native and next.life:
+		if not ClassDB.class_exists("GenesisKernel"):
+			return {"code":"NATIVE_UNAVAILABLE"}
+		next.native = preload("res://ports/native_tick.gd").new()
+		if not next.native.bridge:
+			return {"code":"NATIVE_INIT_FAILED"}
 	if next.field and next.field.land.connected < 300:
 		return {"code":"NO_REACHABLE_LAND"}
 	_generation += 1
@@ -175,6 +182,8 @@ func _advance(count: int) -> String:
 	for i in count:
 		# Only the final two frames are externally visible in a synchronous batch.
 		_kernel.advance(i>=count-2)
+		if _kernel.fault!="":
+			return _kernel.fault
 	return "OK"
 
 # The host supplies active microseconds only. Limit work per frame, retain all debt.
@@ -192,6 +201,8 @@ func pump(delta_us: Variant,background:=false) -> String:
 		if background and not WorkerThreadPool.is_task_completed(_task):
 			return "OK"
 		synchronize()
+	if _kernel.fault!="":
+		return _kernel.fault
 	@warning_ignore("integer_division")
 	var count := mini(_debt_us / TICK_US, FRAME_BUDGET)
 	# During catch-up and fast-forward retain the synchronous bounded batch.

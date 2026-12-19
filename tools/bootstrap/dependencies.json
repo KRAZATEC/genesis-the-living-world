@@ -11,7 +11,7 @@
         }
     },
     "optional": [
-        {"name":"godot-cpp","tag":"10.0.1-stable","api_version":"4.7","license":"MIT","source":"https://github.com/godotengine/godot-cpp","enabled":false,"fallback":"GDScript"},
+        {"name":"godot-cpp","tag":"10.0.1-stable","api_version":"4.7","license":"MIT","source":"https://github.com/godotengine/godot-cpp","commit":"7d69bf214ce5f4bd2a75ce9047f606bdd536e679","enabled":"opt-in windows x64","fallback":"GDScript"},
         {"name":"Terrain3D","tag":"v1.1.0-stable","license":"MIT","source":"https://github.com/TokisanGames/Terrain3D","enabled":false,"fallback":"chunk mesh"}
     ]
 }

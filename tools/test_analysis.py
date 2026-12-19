@@ -6,9 +6,27 @@ from pathlib import Path
 
 from analyze import analyze
 from check_soak import inspect
+from check_performance import evaluate
 
 
 class Reports(unittest.TestCase):
+    def test_performance_budgets_and_repeats(self) -> None:
+        rows = ["INITIAL_POPULATION [230, 35, 35]", "PROFILE_VIEWPORT (1920, 1080) scale 0.75 focus true"]
+        for i in range(1, 4):
+            rows.append("BASIN_PROFILE " + json.dumps(dict(trial=i, p50_ms=15, p95_ms=26 if i == 2 else 22,
+                                                         p99_ms=30, frames=7000, duration_s=120, ticks=1200)))
+        rows.append("BASIN_UI_RESULT checks=7 failures=0")
+        profile = "\n".join(rows)
+        timing = "combined us p50 5000 p95 8000 p99 14000 hash " + "a"*64
+        result = evaluate(profile, [timing, timing.replace("8000", "8001")])
+        self.assertFalse(result["frame_budget"])
+        self.assertFalse(result["tick_budget"])
+        self.assertTrue(evaluate(profile, [timing])["tick_budget"])
+        with self.assertRaises(ValueError):
+            evaluate(profile, [timing, timing[:-1] + "b"])
+        with self.assertRaises(ValueError):
+            evaluate("\n".join(rows[:-1]), [timing])
+
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

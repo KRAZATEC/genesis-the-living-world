@@ -12,7 +12,7 @@ pwsh -NoProfile -File ./tools/test-native.ps1
 pwsh -NoProfile -File ./tools/build-qa.ps1
 ```
 
-The last command prints the directory for the two Windows QA builds and SHA-256 inventories. Keep each executable with its matching PCK. The release template here still contains QA scripts and the genesis_qa feature. It is an unsigned engineering binary. It does not have public distribution approval.
+The last command prints the directory for the two Windows QA builds and SHA-256 inventories. Keep each executable with its matching PCK and, for native builds, its matching DLL and license. Run tools/build-extension.ps1 -Provision before this sequence for native QA. The release template here still contains QA scripts and the genesis_qa feature. It is an unsigned engineering binary. It does not have public distribution approval.
 
 For a packaged timing run, supply that directory's name, including its windows- prefix. Run timings separately from compiling, other tests and heavy workloads. Keep the game foreground for rendered measurements. The application suspends the simulation when unfocused. Focus changes can invalidate a benchmark.
 
@@ -42,3 +42,16 @@ The QA build runs from its directory without an installer. Removing a local buil
 ## Outstanding qualification
 
 The local editor and Windows QA exports exercise one physical Windows machine. A clean-machine run, distribution notices, installation and removal review, two-hour interactive soak and target-specific accessibility and platform validation remain release requirements. No other platform inherits these results.
+
+## Local CI matrix
+
+On an isolated, provisioned Windows x64 worker, use pwsh -NoProfile -File tools/test-windows.ps1 -Suite followed by one of the following names. The driver uses existing installed prerequisites and performs no uploads.
+
+| Suite | Worker and checks |
+|---|---|
+| reference | Source-only checkout, fresh import, no-DLL verification and headless regressions |
+| native | Pre-provisioned bindings and C++ tools, parity, CTest, headless suite and QA exports |
+| graphics | Same native tools plus interactive Vulkan desktop, both target sizes and packaged smoke |
+| longevity | Both implementations compared for seed 101 across 100,000 ticks |
+
+Run packaged frame and timing measurements separately on an idle desktop. Supply the profile godot.log followed by all timing godot.log paths to python tools/check_performance.py. A threshold miss exits 1 even when continuous rendering passed. Keep all repeats. No GitHub-hosted runner is configured.

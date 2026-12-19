@@ -40,6 +40,8 @@ var _previous: Dictionary
 var _current: Dictionary
 var _metrics: Dictionary
 var observer := false
+var native: RefCounted
+var fault := ""
 
 func _init(c: Dictionary, run: String) -> void:
 	run_id = run
@@ -126,12 +128,19 @@ func _apply(command: Dictionary) -> void:
 		_events.pop_front()
 
 func advance(present:=true) -> void:
+	if fault!="":
+		return
 	tick += 1
 	while not _queue.is_empty() and _queue.front().target_tick == tick:
 		_apply(_queue.pop_front())
-	if field:
-		field.advance(tick)
-	if life:
+	if field and not field.advance(tick,native):
+		fault = "NATIVE_GROWTH_FAILED"
+		return
+	if native:
+		if not native.advance(life,tick):
+			fault = "NATIVE_STEP_FAILED"
+			return
+	elif life:
 		life.advance(tick)
 	_system_rng = Stream.advance(_system_rng)
 	_phase += _phase_step

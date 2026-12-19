@@ -1,0 +1,21 @@
+from pathlib import Path
+
+root = Path(Dir("#").abspath).parent
+cpp = root / ".tools" / "godot-cpp"
+name = ARGUMENTS.get("mode", "release")
+if name not in ("debug", "release"):
+    Exit(2)
+libs = list((cpp / "bin").glob(f"*windows.template_{name}.x86_64.lib"))
+if len(libs) != 1:
+    print("Build the pinned godot-cpp bindings first.")
+    Exit(1)
+env = Environment(TARGET_ARCH="amd64")
+env.Append(CPPPATH=[str(cpp/"include"), str(cpp/"gen"/"include")],
+           CXXFLAGS=["/std:c++20", "/Zc:__cplusplus", "/EHsc", "/MT", "/fp:strict", "/O2", "/W4",
+                     "/external:anglebrackets", "/external:W0"],
+           CPPDEFINES=["TYPED_METHOD_BIND","NOMINMAX", "WIN32_LEAN_AND_MEAN", "WINDOWS_ENABLED"],
+           LIBS=[File(str(libs[0]))])
+if name == "debug":
+    env.Append(CPPDEFINES=["DEBUG_ENABLED"])
+obj = env.SharedObject(target=f"../.tools/bridge/adapter-{name}", source="adapter.cpp")
+Default(env.SharedLibrary(target=f"../.tools/bridge/genesis-{name}", source=obj))

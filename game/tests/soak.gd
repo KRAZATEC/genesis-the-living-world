@@ -5,6 +5,9 @@ const Port := preload("res://ports/simulation_port.gd")
 func _initialize() -> void:
 	var p := Port.new()
 	var args := OS.get_cmdline_user_args()
+	if "reference" in args:
+		p.use_native = false
+	print("NATIVE ",p.use_native)
 	var cfg := Port.Contract.basin_config(args[0] if args.size() else "101",0)
 	var blocks := int(args[1]) if args.size()>1 else 1000
 	if blocks<1 or blocks>1000:

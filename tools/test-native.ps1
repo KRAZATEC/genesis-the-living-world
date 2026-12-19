@@ -19,3 +19,14 @@ foreach ($mode in 'Debug','Release') {
     & ctest --test-dir $out -C $mode --output-on-failure | Tee-Object "$out/$mode-tests.log"
     if ($LASTEXITCODE) {throw "Parity failed in $mode"}
 }
+& "$out/Release/scale.exe" | Tee-Object "$out/scale.txt"
+if ($LASTEXITCODE) {throw 'Scale fixture failed'}
+if (Test-Path (Join-Path (Split-Path (Get-Command cl.exe).Source) 'clang_rt.asan_dynamic-x86_64.dll')) {
+    Push-Location $out
+    try {
+        & cl.exe /nologo /std:c++20 /EHsc /fp:strict /fsanitize=address /Zi /Fe:memory.exe "$root/native/ecology_tests.cpp" /link /DEBUG
+        if ($LASTEXITCODE) {throw 'ASan compilation failed'}
+        & ./memory.exe | Tee-Object "$out/asan.txt"
+        if ($LASTEXITCODE) {throw 'ASan failure'}
+    } finally { Pop-Location }
+} else {Write-Output 'NOT RUN MSVC ASan unavailable'}

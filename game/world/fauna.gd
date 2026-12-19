@@ -2,24 +2,35 @@ extends Node3D
 
 var batches := []
 var positions := {}
-var levels := {}
 var visible_counts := [0,0,0]
 var cached_tick := -1
-var previous_by_id := {}
+class Track:
+	var id: int
+	var start: Vector3
+	var end: Vector3
+	var angle: float
+	var phase: float
+	var stride: float
+	var size: float
+	var animal: Dictionary
+	var level := 1
+var tracks: Array[Track] = []
 var endpoints := {}
-var strides := {}
 var selected := 0
 var anchor := Node3D.new()
 var selection: MeshInstance3D
 var terrain: Node3D
 var camera: Camera3D
 var original: Node3D
+var rigs := preload("res://world/rig_pool.gd").new()
 
 func setup(scene: Node3D) -> void:
 	terrain = scene.terrain
 	camera = scene.camera
 	original = scene.probe
 	add_child(anchor)
+	add_child(rigs)
+	rigs.limit = [10,30,60][terrain.quality]
 	selection = MeshInstance3D.new()
 	var ring := TorusMesh.new()
 	ring.inner_radius = 1.32
@@ -80,26 +91,41 @@ func part(kind: int,offset: Vector3,scale3: Vector3,tint: Color,leg:=0,level:=1,
 
 func present(frame: Dictionary,prev: Dictionary,alpha: float,reduced: bool) -> void:
 	if frame.tick!=cached_tick:
-		var next_strides := {}
+		var sequential: bool = cached_tick>=0 and cached_tick+1==frame.tick and prev.tick==cached_tick
+		var last := endpoints if sequential else {}
+		var previous := {}
+		if not sequential:
+			for a: Dictionary in prev.animals:
+				previous[a.id] = a
 		cached_tick = frame.tick
-		previous_by_id.clear()
-		endpoints.clear()
-		for a in prev.animals:
-			previous_by_id[a.id] = a
-		for a in frame.animals:
-			var prior: Dictionary = previous_by_id.get(a.id,a)
-			var start := Vector3(prior.x-256,0,prior.z-256)
-			var end := Vector3(a.x-256,0,a.z-256)
-			start.y = terrain.height_at(start.x,start.z)
-			end.y = terrain.height_at(end.x,end.z) if a.moving else start.y
-			var phase: float = strides.get(a.id,float(a.id))
-			var stride := start.distance_to(end)*TAU/1.55
-			endpoints[a.id] = [start,end,prior.angle,phase,stride]
-			next_strides[a.id] = fmod(phase+stride,TAU)
-		strides = next_strides
-	positions.clear()
+		endpoints = {}
+		tracks.clear()
+		positions.clear()
+		for a: Dictionary in frame.animals:
+			var track: Track = last.get(a.id)
+			if track:
+				track.start = track.end
+				track.angle = track.animal.angle
+				track.phase = fmod(track.phase+track.stride,TAU)
+			else:
+				track = Track.new()
+				track.id = a.id.to_int()
+				track.phase = float(track.id)
+				var prior: Dictionary = previous.get(a.id,a)
+				track.start = Vector3(prior.x-256,0,prior.z-256)
+				track.start.y = terrain.height_at(track.start.x,track.start.z)
+				track.angle = prior.angle
+			track.end = Vector3(a.x-256,0,a.z-256)
+			track.end.y = terrain.height_at(track.end.x,track.end.z) if a.moving else track.start.y
+			track.stride = track.start.distance_to(track.end)*TAU/1.55
+			track.size = a.genes[3]*.005+.5
+			if a.depth>0:
+				track.size *= minf(1,.55+a.age*.003)
+			track.animal = a
+			endpoints[a.id] = track
+			tracks.append(track)
+	var time: float = (frame.tick+alpha)*.1
 	var groups := [[[],[],[]],[[],[],[]],[[],[],[]]]
-	var current := {}
 	visible_counts = [0,0,0]
 	var eye := camera.position
 	var forward := -camera.global_basis.z
@@ -108,46 +134,54 @@ func present(frame: Dictionary,prev: Dictionary,alpha: float,reduced: bool) -> v
 	var view := camera.get_viewport().get_visible_rect().size
 	var slope := tan(deg_to_rad(camera.fov*.5))
 	var horizontal := slope*view.x/maxf(1,view.y)
-	for a: Dictionary in frame.animals:
-		var ends: Array = endpoints[a.id]
-		var p: Vector3 = ends[0].lerp(ends[1],alpha)
-		var id: int = a.id.to_int()
+	for track: Track in tracks:
+		var p := track.start.lerp(track.end,alpha)
+		var id := track.id
 		positions[id] = p
 		var delta := p-eye
 		if selected!=id:
 			var depth := delta.dot(forward)
 			if depth < -4 or absf(delta.dot(right))>horizontal*(depth+4)+4 or absf(delta.dot(up))>slope*(depth+4)+4:
 				continue
-		var distance := delta.length()
-		var previous: int = levels.get(id,1)
-		var lod := 0 if distance<(40 if previous==0 else 34) else (1 if distance<(124 if previous==1 else 112) else 2)
+		var distance := delta.length_squared()
+		var previous := track.level
+		var lod := 0 if distance<(1600 if previous==0 else 1156) else (1 if distance<(15376 if previous==1 else 12544) else 2)
 		if selected==id:
 			lod = 0
-		current[id] = lod
+		track.level = lod
 		visible_counts[lod] += 1
-		var size: float = a.genes[3]*.005+.5
-		if a.depth>0:
-			size *= minf(1,.55+a.age*.003)
+		var a := track.animal
+		var size := track.size
+		var basis3 := Basis(Vector3.UP,-lerp_angle(track.angle,a.angle,alpha)).scaled(Vector3.ONE*size)
+		if lod==0:
+			var dx: float = terrain.height_at(clampf(p.x+1,-256,256),p.z)-terrain.height_at(clampf(p.x-1,-256,256),p.z)
+			var dz: float = terrain.height_at(p.x,clampf(p.z+1,-256,256))-terrain.height_at(p.x,clampf(p.z-1,-256,256))
+			basis3 = Basis(Quaternion(Vector3.UP,Vector3(-dx,2,-dz).normalized()))*basis3
+			var step: float = track.stride*1.55/TAU
+			if rigs.animate(a,id,Transform3D(basis3,p),time,step,reduced,selected==id):
+				continue
 		var gait := 0.0
 		var lift := 0.0
 		var breathe := 0.0
 		if lod<2 and not reduced:
 			breathe = .036*sin((frame.tick+alpha)*.31+id)
 			if a.moving:
-				var cycle: float = ends[3]+ends[4]*alpha
+				var cycle: float = track.phase+track.stride*alpha
 				gait = sin(cycle)*.27
 				lift = cos(cycle)*.16
-		var nod := -.38 if a.action in ["Feed","Scavenge"] else (.13 if a.action in ["Hunt","Flee"] else 0.0)
+		var nod := 0.0
+		if lod<2:
+			nod = -.38 if a.action in ["Feed","Scavenge"] else (.13 if a.action in ["Hunt","Flee"] else 0.0)
 		var crouch := .29 if a.action=="Rest" else 0.0
-		var basis3 := Basis(Vector3.UP,-lerp_angle(ends[2],a.angle,alpha)).scaled(Vector3.ONE*size)
 		var item := [Transform3D(basis3,p),gait,nod+breathe,size,lift,crouch]
 		for level in range(lod,3):
 			groups[a.kind][level].append(item)
-	levels = current
+	rigs.release_unused(positions,time,reduced)
 	for spec in batches:
 		var mm: MultiMesh = spec[1]
 		var group: Array = groups[spec[0]][spec[5]]
-		mm.visible_instance_count = group.size()
+		if mm.visible_instance_count!=group.size():
+			mm.visible_instance_count = group.size()
 		for i in group.size():
 			var item: Array = group[i]
 			var local: Vector3 = spec[2]
@@ -202,7 +236,7 @@ func watch(id: int) -> void:
 		camera.distance = 6
 		camera.pitch = -.32
 		if endpoints.has(str(id)):
-			camera.yaw = -endpoints[str(id)][2]+.38
+			camera.yaw = -endpoints[str(id)].angle+.38
 		camera.choose("Follow")
 
 func clear_selection() -> void:

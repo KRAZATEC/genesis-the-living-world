@@ -25,7 +25,7 @@ func _init(c: Dictionary) -> void:
 	_rng = Stream.derive(c.seed.to_int(),"weather-v1")
 	_sample(0)
 
-func advance(tick: int) -> void:
+func advance(tick: int,native: RefCounted=null) -> bool:
 	if tick%100 == 0:
 		_rng = Stream.advance(_rng)
 		_rain = clampi(_rain+_rng%31-15,0,100)
@@ -35,7 +35,18 @@ func advance(tick: int) -> void:
 		_offset = clampi(_offset+_rng%17-8,-40,40)
 	_sample(tick)
 	if tick%10 == 0:
-		stock.grow(climate.sun_permille,climate.rain_pct,climate.temp_dc,drought)
+		if native:
+			var growth: Array = native.bridge.grow(stock.capacity,stock.biomass,stock.seeds,
+				climate.sun_permille,climate.rain_pct,climate.temp_dc,drought)
+			if growth.size()!=3:
+				return false
+			stock.biomass = growth[0]
+			stock.seeds = growth[1]
+			stock.renewed += growth[2]
+			stock.total += growth[2]
+		else:
+			stock.grow(climate.sun_permille,climate.rain_pct,climate.temp_dc,drought)
+	return true
 
 func _sample(tick: int) -> void:
 	# Local solar time starts at 09:00. Four days per season.

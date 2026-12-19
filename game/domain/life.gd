@@ -11,6 +11,7 @@ const MAX_HISTORY := 50000
 const LOCI := ["speed","sense","caution","mass","warmth"]
 class Agent:
 	var id: int
+	var label: String
 	var kind: int
 	var pos: Vector2
 	var direction := Vector2.RIGHT
@@ -30,6 +31,31 @@ class Agent:
 
 var field: EnvironmentModel
 var agents: Dictionary[int,Agent] = {}
+var gene_sum := [0.,0.,0.,0.,0.]
+var gene_squares := [0.,0.,0.,0.,0.]
+var depth_counts: Dictionary[int,int] = {}
+var max_depth := 0
+
+# Genes and generation are immutable during life. Account for each membership
+# change once, including checkpoint reconstruction. Totals are exact integers.
+func register_agent(a: Agent) -> void:
+	a.label = str(a.id)
+	agents[a.id] = a
+	counts[a.kind] += 1
+	depth_counts[a.depth] = depth_counts.get(a.depth,0)+1
+	max_depth = maxi(max_depth,a.depth)
+	for j in 5:
+		var g := a.genes[j]
+		gene_sum[j] += g
+		gene_squares[j] += g*g
+
+func clear_population() -> void:
+	agents.clear()
+	counts = [0,0,0]
+	gene_sum.fill(0.)
+	gene_squares.fill(0.)
+	depth_counts.clear()
+	max_depth = 0
 var dead := {}
 var lineage := {}
 const CAUSES := ["age","predation","starvation"]
@@ -142,8 +168,7 @@ func add(kind: int,pos: Vector2,mother: Agent=null,father: Agent=null,template:=
 		a.genes.append(allele if template.is_empty() else int(template[j]))
 	a.genes.make_read_only()
 	lineage[a.id] = {"parents":parents,"genes":a.genes,"depth":a.depth,"born":tick,"kind":kind,"mutations":mutations}
-	agents[a.id] = a
-	counts[kind] += 1
+	register_agent(a)
 	return a
 
 func record(reason: String,id: int,other:=0,amount:=0) -> void:
@@ -330,18 +355,30 @@ func costs(a: Agent) -> void:
 		if a.hp==0:
 			cause = "starvation"
 	if cause!="":
-		record(cause,a.id)
-		deaths += 1
-		counts[a.kind] -= 1
-		lineage[a.id].death = cause
-		lineage[a.id].died = tick
-		retire(a.id)
-		# A newborn's structural reserve is funded by the remaining parental debit.
-		dead[a.id] = {"stock":a.energy+6000,"pos":a.pos}
-		agents.erase(a.id)
+		die(a,cause)
+
+func die(a: Agent,cause: String) -> void:
+	record(cause,a.id)
+	deaths += 1
+	counts[a.kind] -= 1
+	for j in 5:
+		var g := a.genes[j]
+		gene_sum[j] -= g
+		gene_squares[j] -= g*g
+	depth_counts[a.depth] -= 1
+	if depth_counts[a.depth]==0:
+		depth_counts.erase(a.depth)
+		if a.depth==max_depth:
+			max_depth = 0 if depth_counts.is_empty() else depth_counts.keys().max()
+	lineage[a.id].death = cause
+	lineage[a.id].died = tick
+	retire(a.id)
+	# A newborn's structural reserve is funded by the remaining parental debit.
+	dead[a.id] = {"stock":a.energy+6000,"pos":a.pos}
+	agents.erase(a.id)
 
 func pair(a: Agent) -> void:
-	if a.action!="Pair" or not fertile(a) or not agents.has(a.partner):
+	if a.action!="Pair" or not agents.has(a.id) or not fertile(a) or not agents.has(a.partner):
 		return
 	var b: Agent = agents[a.partner]
 	if b==a or b.kind!=a.kind or not fertile(b) or a.pos.distance_squared_to(b.pos)>5:
@@ -394,40 +431,32 @@ func advance(n: int) -> void:
 			pair(a)
 		if (a.target>0 and not agents.has(a.target)) or (a.target<0 and not dead.has(-a.target)):
 			a.target = 0
+	sample_history()
+
+func sample_history() -> void:
 	if tick%10==0:
-		var depth := 0
-		for a: Agent in agents.values():
-			depth = maxi(depth,a.depth)
-		history.append([tick,agents.size(),births,deaths,field.stock.total,depth])
+		history.append([tick,agents.size(),births,deaths,field.stock.total,max_depth])
 		if history.size()>600:
 			history.pop_front()
 
 func snapshot() -> Array:
 	var result := []
 	for a: Agent in agents.values():
-		var row := {"id":str(a.id),"kind":a.kind,"x":a.pos.x,"z":a.pos.y,"angle":a.direction.angle(),
+		var row := {"id":a.label,"kind":a.kind,"x":a.pos.x,"z":a.pos.y,"angle":a.direction.angle(),
 			"moving":not a.travel.is_zero_approx(),"action":a.action,"energy":a.energy,"hp":a.hp,
-			"age":a.age,"target":str(absi(a.target)),"depth":a.depth,"genes":a.genes}
+			"age":a.age,"target":"0" if not a.target else str(absi(a.target)),"depth":a.depth,"genes":a.genes}
 		row.make_read_only()
 		result.append(row)
 	result.make_read_only()
 	return result
 
 func metrics() -> Dictionary:
-	var means := [0.,0.,0.,0.,0.]
-	var squares := means.duplicate()
-	var max_depth := 0
-	for a: Agent in agents.values():
-		max_depth = maxi(max_depth,a.depth)
-		for j in 5:
-			means[j] += a.genes[j]
-			squares[j] += a.genes[j]*a.genes[j]
 	var variance := 0.0
 	var size := agents.size()
 	for j in 5:
 		if size:
-			var avg: float = means[j]/size
-			var mean_square: float = squares[j]/size
+			var avg: float = gene_sum[j]/size
+			var mean_square: float = gene_squares[j]/size
 			variance += (mean_square-avg*avg)/32000.0
 	return {"counts":counts.duplicate(),"births":births,"deaths":deaths,"suppressed":suppressed,
 		"diversity":variance,"sample":size,"depth":max_depth,"candidates":candidates,"attacks":attacks,
